@@ -1,0 +1,26 @@
+[workspace]
+resolver = "3"
+# Chaque jour est une crate aoc_<année>/day<NN>, ajoutée ici par `cargo aoc new`
+members = [
+    "aoc-cli",
+    "aoc-lib",
+    "aoc_2022/day01",
+    "aoc_2022/day02",
+    "aoc_2022/day03",
+    "aoc_2022/day04",
+    "aoc_2022/day05",
+    "aoc_2026/day01",
+    "aoc_2022/day06",
+    "aoc_2022/day07",
+    "aoc_2026/day02",
+]
+default-members = ["aoc-cli"]
+
+[workspace.package]
+edition = "2024"
+
+[workspace.dependencies]
+aoc = { path = "aoc-lib" }
+
+[profile.release]
+debug = 1 # symboles pour profiler (perf, flamegraph) sans impact sur la vitesse

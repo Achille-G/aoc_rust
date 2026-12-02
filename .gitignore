@@ -1,0 +1,4 @@
+/target
+# Les inputs ne doivent pas être publiés (demande explicite d'Advent of Code)
+aoc_*/day*/input.txt
+.aoc-session

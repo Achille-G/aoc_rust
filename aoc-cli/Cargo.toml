@@ -1,0 +1,8 @@
+[package]
+name = "aoc-cli"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+ureq = "2"

@@ -1,0 +1,7 @@
+[alias]
+aoc = "run -q -p aoc-cli --"
+
+[env]
+# Année par défaut pour `cargo aoc`. Commente la ligne pour utiliser
+# automatiquement la dernière édition (décembre de l'année en cours ou précédente).
+AOC_YEAR = "2026"
