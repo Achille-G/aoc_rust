@@ -1,4 +1,6 @@
 /target
-# Les inputs ne doivent pas être publiés (demande explicite d'Advent of Code)
+# Ni les inputs ni le texte des puzzles (dont les exemples) ne doivent être publiés,
+# demande explicite d'Advent of Code : https://adventofcode.com/about#faq_copying
 aoc_*/day*/input.txt
+aoc_*/day*/example*.txt
 .aoc-session
