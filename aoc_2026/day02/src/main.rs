@@ -28,7 +28,7 @@ fn part2(input: &str) -> Option<u64> {
     for waypoint in input.trim().chars() {
         remaining[waypoint_infinite_pattern.find(waypoint)?] += 1;
     }
-    println!("remaining: {:?}", remaining);
+    debug!("remaining: {:?}", remaining);
 
     let mut travel_distance = 0;
     let mut current_index = 0;
