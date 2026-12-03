@@ -1,0 +1,42 @@
+{
+    // Débogueur pas à pas (extension CodeLLDB : vadimcn.vscode-lldb).
+    // F5 → choisis l'année, le jour et le fichier, puis le programme s'arrête sur tes points d'arrêt.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "AoC : déboguer un jour",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--package=aoc${input:year}_day${input:day}",
+                    "--bin=aoc${input:year}_day${input:day}"
+                ]
+            },
+            "args": ["${input:file}"],
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "year",
+            "type": "promptString",
+            "description": "Année",
+            "default": "2026"
+        },
+        {
+            "id": "day",
+            "type": "promptString",
+            "description": "Jour sur 2 chiffres (ex. 03)",
+            "default": "03"
+        },
+        {
+            "id": "file",
+            "type": "pickString",
+            "description": "Fichier d'entrée",
+            "options": ["-e", "-e2", "input.txt"],
+            "default": "-e"
+        }
+    ]
+}

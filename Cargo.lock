@@ -134,6 +134,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc2026_day03"
+version = "0.1.0"
+dependencies = [
+ "aoc",
+]
+
+[[package]]
 name = "base64"
 version = "0.22.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

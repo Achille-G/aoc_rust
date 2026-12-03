@@ -25,6 +25,7 @@ pub mod search;
 
 /// Tout ce qui sert souvent, en un import : `use aoc::prelude::*;`
 pub mod prelude {
+    pub use crate::debug;
     pub use crate::cycle::{find_cycle, nth_state};
     pub use crate::dsu::Dsu;
     pub use crate::grid::{Grid, Pos};
@@ -47,6 +48,18 @@ macro_rules! main {
     ($part1:path, $part2:path) => {
         fn main() {
             $crate::run(env!("CARGO_MANIFEST_DIR"), $part1, $part2);
+        }
+    };
+}
+
+/// Comme `println!`, mais seulement en build debug (`cargo aoc run N -d`).
+/// En release (le défaut, et `submit`), le code est retiré à la compilation :
+/// aucun affichage et aucun coût. Écrit sur stderr pour ne pas gêner `--raw`.
+#[macro_export]
+macro_rules! debug {
+    ($($arg:tt)*) => {
+        if cfg!(debug_assertions) {
+            eprintln!($($arg)*);
         }
     };
 }
