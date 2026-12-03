@@ -266,6 +266,22 @@ impl<T> Grid<T> {
             cells,
         }
     }
+
+    /// Texte de la grille, une ligne par rangée, chaque case transformée par `f`.
+    /// Si une case fait plus d'un caractère (des nombres par exemple), les colonnes
+    /// sont alignées et séparées par un espace.
+    ///
+    /// ```ignore
+    /// debug!("{}", visited.render(|&v| if v { '#' } else { '.' }));
+    /// debug!("{}", distances.render(|&d| d));
+    /// ```
+    pub fn render<D: fmt::Display>(&self, f: impl Fn(&T) -> D) -> String {
+        crate::helpers::align(
+            self.cells
+                .chunks(self.width.max(1) as usize)
+                .map(|row| row.iter().map(&f)),
+        )
+    }
 }
 
 impl<T> Index<Pos> for Grid<T> {

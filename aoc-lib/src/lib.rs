@@ -30,7 +30,7 @@ pub mod prelude {
     pub use crate::dsu::Dsu;
     pub use crate::grid::{Grid, Pos};
     pub use crate::hash::{FxHashMap, FxHashSet};
-    pub use crate::helpers::{grid, ints};
+    pub use crate::helpers::{grid, ints, show, show_with};
     pub use crate::math::*;
     pub use crate::search::{bfs, bfs_all, components, dijkstra, dijkstra_all};
     pub use std::cmp::{Ordering, Reverse};
