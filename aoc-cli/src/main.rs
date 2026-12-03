@@ -85,13 +85,18 @@ struct Day {
 
 impl From<DayArgs> for Day {
     fn from(a: DayArgs) -> Self {
-        Day { year: a.year.unwrap_or_else(default_year), day: a.day }
+        Day {
+            year: a.year.unwrap_or_else(default_year),
+            day: a.day,
+        }
     }
 }
 
 impl Day {
     fn dir(self) -> PathBuf {
-        root().join(format!("aoc_{}", self.year)).join(format!("day{:02}", self.day))
+        root()
+            .join(format!("aoc_{}", self.year))
+            .join(format!("day{:02}", self.day))
     }
     fn package(self) -> String {
         format!("aoc{}_day{:02}", self.year, self.day)
@@ -122,8 +127,19 @@ fn main() -> ExitCode {
             let d: Day = d.into();
             d.ensure_exists().and_then(|_| cmd_download(d, force))
         }
-        Cmd::Run { d, example, part, file, debug } => cmd_run(d.into(), example, part, file, debug),
-        Cmd::Submit { d, part, answer, yes } => cmd_submit(d.into(), part, answer, yes),
+        Cmd::Run {
+            d,
+            example,
+            part,
+            file,
+            debug,
+        } => cmd_run(d.into(), example, part, file, debug),
+        Cmd::Submit {
+            d,
+            part,
+            answer,
+            yes,
+        } => cmd_submit(d.into(), part, answer, yes),
     };
     match res {
         Ok(()) => ExitCode::SUCCESS,
@@ -137,7 +153,10 @@ fn main() -> ExitCode {
 // ---------------------------------------------------------------- chemins & config
 
 fn root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().to_path_buf()
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .unwrap()
+        .to_path_buf()
 }
 
 fn cargo() -> Command {
@@ -148,10 +167,17 @@ fn cargo() -> Command {
 
 /// $AOC_YEAR, sinon l'édition la plus récente (les puzzles sortent à minuit heure de New York).
 fn default_year() -> u16 {
-    if let Some(y) = env::var("AOC_YEAR").ok().and_then(|y| y.trim().parse().ok()) {
+    if let Some(y) = env::var("AOC_YEAR")
+        .ok()
+        .and_then(|y| y.trim().parse().ok())
+    {
         return y;
     }
-    let secs = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs() as i64 - 5 * 3600;
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_secs() as i64
+        - 5 * 3600;
     let (y, m) = civil_from_days(secs.div_euclid(86_400));
     if m == 12 { y } else { y - 1 }
 }
@@ -214,7 +240,9 @@ fn cmd_new(d: Day) -> R<()> {
             eprintln!("\x1b[33mtéléchargement impossible :\x1b[0m {e}");
         }
     } else {
-        println!("ℹ pas de cookie de session (.aoc-session) : colle l'input et l'exemple à la main.");
+        println!(
+            "ℹ pas de cookie de session (.aoc-session) : colle l'input et l'exemple à la main."
+        );
     }
 
     println!();
@@ -248,7 +276,11 @@ fn add_member(manifest: &str, entry: &str) -> Option<String> {
     }
     // Insère avant le `]`, en gardant le format une entrée par ligne.
     let insert_at = manifest[..end].rfind('\n').map_or(end, |i| i + 1);
-    Some(format!("{}    {entry},\n{}", &manifest[..insert_at], &manifest[insert_at..]))
+    Some(format!(
+        "{}    {entry},\n{}",
+        &manifest[..insert_at],
+        &manifest[insert_at..]
+    ))
 }
 
 fn cmd_download(d: Day, force: bool) -> R<()> {
@@ -280,17 +312,30 @@ fn cmd_download(d: Day, force: bool) -> R<()> {
     Ok(())
 }
 
-fn cmd_run(d: Day, example: Option<u8>, part: Option<u8>, file: Option<PathBuf>, debug: bool) -> R<()> {
+fn cmd_run(
+    d: Day,
+    example: Option<u8>,
+    part: Option<u8>,
+    file: Option<PathBuf>,
+    debug: bool,
+) -> R<()> {
     d.ensure_exists()?;
     let mut cmd = cargo();
-    cmd.arg("run").arg("-q").arg("--manifest-path").arg(root().join("Cargo.toml"));
+    cmd.arg("run")
+        .arg("-q")
+        .arg("--manifest-path")
+        .arg(root().join("Cargo.toml"));
     cmd.args(["-p", &d.package()]);
     if !debug {
         cmd.arg("--release");
     }
     cmd.arg("--");
     if let Some(n) = example {
-        cmd.arg(if n <= 1 { "-e".to_string() } else { format!("-e{n}") });
+        cmd.arg(if n <= 1 {
+            "-e".to_string()
+        } else {
+            format!("-e{n}")
+        });
     }
     if let Some(p) = part {
         cmd.args(["-p", &p.to_string()]);
@@ -331,22 +376,32 @@ fn cmd_submit(d: Day, part: u8, answer: Option<String>, yes: bool) -> R<()> {
     }
 
     if !yes {
-        print!("Envoyer « {answer} » pour {} jour {} partie {part} ? [o/N] ", d.year, d.day);
+        print!(
+            "Envoyer « {answer} » pour {} jour {} partie {part} ? [o/N] ",
+            d.year, d.day
+        );
         io::stdout().flush()?;
         let mut line = String::new();
         io::stdin().read_line(&mut line)?;
-        if !matches!(line.trim().to_lowercase().as_str(), "o" | "oui" | "y" | "yes") {
+        if !matches!(
+            line.trim().to_lowercase().as_str(),
+            "o" | "oui" | "y" | "yes"
+        ) {
             println!("annulé");
             return Ok(());
         }
     }
 
     let html = http_post_answer(&format!("{}/answer", d.url()), &session, part, &answer)?;
-    let msg = extract_tag(&html, "article").map(|a| decode_html(&strip_tags(&a))).unwrap_or(html);
+    let msg = extract_tag(&html, "article")
+        .map(|a| decode_html(&strip_tags(&a)))
+        .unwrap_or(html);
     let msg = msg.split_whitespace().collect::<Vec<_>>().join(" ");
     let color = if msg.contains("That's the right answer") {
         "32"
-    } else if msg.contains("too recently") || msg.contains("don't seem to be solving the right level") {
+    } else if msg.contains("too recently")
+        || msg.contains("don't seem to be solving the right level")
+    {
         "33"
     } else {
         "31"
@@ -357,7 +412,11 @@ fn cmd_submit(d: Day, part: u8, answer: Option<String>, yes: bool) -> R<()> {
 
 fn status(mut cmd: Command) -> R<()> {
     let st = cmd.status()?;
-    if st.success() { Ok(()) } else { Err(format!("la commande a échoué ({st})").into()) }
+    if st.success() {
+        Ok(())
+    } else {
+        Err(format!("la commande a échoué ({st})").into())
+    }
 }
 
 // ---------------------------------------------------------------- HTTP
@@ -496,7 +555,10 @@ mod tests {
     fn members() {
         let m = "members = [\n    \"aoc-cli\",\n]\nx = 1\n";
         let once = add_member(m, "\"aoc_2022/day01\"").unwrap();
-        assert_eq!(once, "members = [\n    \"aoc-cli\",\n    \"aoc_2022/day01\",\n]\nx = 1\n");
+        assert_eq!(
+            once,
+            "members = [\n    \"aoc-cli\",\n    \"aoc_2022/day01\",\n]\nx = 1\n"
+        );
         assert_eq!(add_member(&once, "\"aoc_2022/day01\"").unwrap(), once);
     }
 

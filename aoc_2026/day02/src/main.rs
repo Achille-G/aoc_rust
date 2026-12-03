@@ -53,4 +53,3 @@ fn part2(input: &str) -> Option<u64> {
     }
     Some(travel_distance)
 }
-

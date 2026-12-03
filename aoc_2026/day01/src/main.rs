@@ -12,10 +12,14 @@ fn found_three_most_common_number(input: &str) -> Option<Vec<u64>> {
         let number: u64 = line.trim().parse().ok()?;
         *counts.entry(number).or_insert(0) += 1;
     }
-    let  counts_vec: Vec<_> = counts.into_iter().collect();
+    let counts_vec: Vec<_> = counts.into_iter().collect();
     let mut counts_vec_sorted = counts_vec.clone();
     counts_vec_sorted.sort_by(|a, b| b.1.cmp(&a.1));
-    let top_three_value: Vec<u64> = counts_vec_sorted.iter().take(3).map(|(num, _count)| *num).collect();
+    let top_three_value: Vec<u64> = counts_vec_sorted
+        .iter()
+        .take(3)
+        .map(|(num, _count)| *num)
+        .collect();
     Some(top_three_value)
 }
 
@@ -25,10 +29,14 @@ fn found_tree_least_common_number(input: &str) -> Option<Vec<u64>> {
         let number: u64 = line.trim().parse().ok()?;
         *counts.entry(number).or_insert(0) += 1;
     }
-    let  counts_vec: Vec<_> = counts.into_iter().collect();
+    let counts_vec: Vec<_> = counts.into_iter().collect();
     let mut counts_vec_sorted = counts_vec.clone();
     counts_vec_sorted.sort_by(|a, b| a.1.cmp(&b.1));
-    let top_three_value: Vec<u64> = counts_vec_sorted.iter().take(3).map(|(num, _count)| *num).collect();
+    let top_three_value: Vec<u64> = counts_vec_sorted
+        .iter()
+        .take(3)
+        .map(|(num, _count)| *num)
+        .collect();
     Some(top_three_value)
 }
 
@@ -43,4 +51,3 @@ fn part2(_input: &str) -> Option<u64> {
     let bottom_three = found_tree_least_common_number(input)?;
     Some(bottom_three.iter().product())
 }
-

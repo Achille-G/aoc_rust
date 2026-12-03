@@ -49,4 +49,3 @@ fn part2(_input: &str) -> Option<u64> {
     });
     Some(round.sum())
 }
-

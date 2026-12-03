@@ -11,7 +11,11 @@ pub fn gcd(mut a: i64, mut b: i64) -> i64 {
 
 /// PPCM. Classique : plusieurs cycles indépendants, quand se synchronisent-ils ?
 pub fn lcm(a: i64, b: i64) -> i64 {
-    if a == 0 || b == 0 { 0 } else { (a / gcd(a, b) * b).abs() }
+    if a == 0 || b == 0 {
+        0
+    } else {
+        (a / gcd(a, b) * b).abs()
+    }
 }
 
 pub fn lcm_all(values: impl IntoIterator<Item = i64>) -> i64 {
@@ -85,7 +89,9 @@ pub fn polygon_area(vertices: &[Pos]) -> i64 {
 /// Longueur du contour (nombre de cases du bord) d'un polygone à côtés droits.
 pub fn polygon_perimeter(vertices: &[Pos]) -> i64 {
     let n = vertices.len();
-    (0..n).map(|i| vertices[i].manhattan(vertices[(i + 1) % n])).sum()
+    (0..n)
+        .map(|i| vertices[i].manhattan(vertices[(i + 1) % n]))
+        .sum()
 }
 
 /// Théorème de Pick : nombre de points entiers strictement à l'intérieur.
@@ -111,7 +117,10 @@ mod tests {
     fn chinese_remainder() {
         // AoC 2020 jour 13 (exemple) : 1068781
         let buses = [(7, 0), (13, 1), (59, 4), (31, 6), (19, 7)];
-        let pairs: Vec<_> = buses.iter().map(|&(id, off)| ((-off as i64).rem_euclid(id), id)).collect();
+        let pairs: Vec<_> = buses
+            .iter()
+            .map(|&(id, off)| ((-off as i64).rem_euclid(id), id))
+            .collect();
         assert_eq!(crt(&pairs).map(|r| r.0), Some(1068781));
         assert_eq!(crt(&[(1, 4), (2, 6)]), None);
     }
@@ -119,7 +128,12 @@ mod tests {
     #[test]
     fn polygon() {
         // carré de 0 à 2 : 9 cases au total, dont 8 sur le bord
-        let sq = [Pos::new(0, 0), Pos::new(2, 0), Pos::new(2, 2), Pos::new(0, 2)];
+        let sq = [
+            Pos::new(0, 0),
+            Pos::new(2, 0),
+            Pos::new(2, 2),
+            Pos::new(0, 2),
+        ];
         let (a, b) = (polygon_area(&sq), polygon_perimeter(&sq));
         assert_eq!((a, b), (4, 8));
         assert_eq!(pick_interior(a, b) + b, 9);

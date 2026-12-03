@@ -25,8 +25,8 @@ pub mod search;
 
 /// Tout ce qui sert souvent, en un import : `use aoc::prelude::*;`
 pub mod prelude {
-    pub use crate::debug;
     pub use crate::cycle::{find_cycle, nth_state};
+    pub use crate::debug;
     pub use crate::dsu::Dsu;
     pub use crate::grid::{Grid, Pos};
     pub use crate::hash::{FxHashMap, FxHashSet};
@@ -71,7 +71,11 @@ pub fn load(path: &Path) -> std::io::Result<String> {
 }
 
 pub fn example_file(n: u8) -> String {
-    if n <= 1 { "example.txt".into() } else { format!("example{n}.txt") }
+    if n <= 1 {
+        "example.txt".into()
+    } else {
+        format!("example{n}.txt")
+    }
 }
 
 struct Args {
@@ -110,11 +114,19 @@ fn parse_args(day_dir: &Path) -> Args {
             s => {
                 let p = PathBuf::from(s);
                 let in_day = day_dir.join(&p);
-                file = Some(if p.is_relative() && in_day.exists() { in_day } else { p });
+                file = Some(if p.is_relative() && in_day.exists() {
+                    in_day
+                } else {
+                    p
+                });
             }
         }
     }
-    Args { file: file.unwrap_or_else(|| day_dir.join("input.txt")), part, raw }
+    Args {
+        file: file.unwrap_or_else(|| day_dir.join("input.txt")),
+        part,
+        raw,
+    }
 }
 
 fn timed<T>(f: impl FnOnce() -> T) -> (T, Duration) {
@@ -159,7 +171,11 @@ pub fn run<A: Display, B: Display>(
         return;
     }
 
-    let label = |p: &Path| p.file_name().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+    let label = |p: &Path| {
+        p.file_name()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default()
+    };
     let year = dir.parent().map(label).unwrap_or_default();
     println!("🎄 {}/{} · {}", year, label(dir), label(&args.file));
 

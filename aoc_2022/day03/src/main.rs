@@ -27,22 +27,28 @@ fn found_item_in_all_rucksacks(rucksacks: &[&str]) -> Option<char> {
 }
 
 fn part1(_input: &str) -> Option<u64> {
-    let total = _input.split("\n").filter_map(found_item_in_both_compartments).map(|item|{match item{
-        'a'..='z' => (item as u64) - ('a' as u64) + 1,
-        'A'..='Z' => (item as u64) - ('A' as u64) + 27,
-        _ => 0 
-    }}).sum();
+    let total = _input
+        .split("\n")
+        .filter_map(found_item_in_both_compartments)
+        .map(|item| match item {
+            'a'..='z' => (item as u64) - ('a' as u64) + 1,
+            'A'..='Z' => (item as u64) - ('A' as u64) + 27,
+            _ => 0,
+        })
+        .sum();
     Some(total)
-
 }
 
 fn part2(_input: &str) -> Option<u64> {
     let rucksacks: Vec<&str> = _input.split("\n").collect();
-    let total = rucksacks.chunks(3).filter_map(found_item_in_all_rucksacks).map(|item| {match item {
-        'a'..='z' => (item as u64) - ('a' as u64) + 1,
-        'A'..='Z' => (item as u64) - ('A' as u64) + 27,
-        _ => 0  
-    }}).sum();
+    let total = rucksacks
+        .chunks(3)
+        .filter_map(found_item_in_all_rucksacks)
+        .map(|item| match item {
+            'a'..='z' => (item as u64) - ('a' as u64) + 1,
+            'A'..='Z' => (item as u64) - ('A' as u64) + 27,
+            _ => 0,
+        })
+        .sum();
     Some(total)
 }
-

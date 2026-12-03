@@ -52,7 +52,8 @@ impl FileSystem {
         }
 
         let id = self.directories.len();
-        self.directories.push(Directory::new(name, Some(self.current)));
+        self.directories
+            .push(Directory::new(name, Some(self.current)));
         self.directories[self.current].directories.push(id);
 
         id
@@ -76,9 +77,7 @@ impl FileSystem {
             }
 
             ".." => {
-                if let Some(parent) =
-                    self.directories[self.current].parent
-                {
+                if let Some(parent) = self.directories[self.current].parent {
                     self.current = parent;
                 }
             }
@@ -133,7 +132,8 @@ fn part1(_input: &str) -> Option<u64> {
 
     fs.compute_size(0);
 
-    let total: u64 = fs.directories
+    let total: u64 = fs
+        .directories
         .iter()
         .filter_map(|dir| dir.size)
         .filter(|&size| size <= 100_000)
@@ -141,7 +141,6 @@ fn part1(_input: &str) -> Option<u64> {
 
     Some(total)
 }
-
 
 fn part2(_input: &str) -> Option<u64> {
     let total_disk_space = 70_000_000;
@@ -153,11 +152,11 @@ fn part2(_input: &str) -> Option<u64> {
     fs.compute_size(0);
     let used_space = fs.directories[0].size.unwrap_or(0);
     let unused_space = total_disk_space - used_space;
-    let candidates: Vec<u64> = fs.directories
+    let candidates: Vec<u64> = fs
+        .directories
         .iter()
         .filter_map(|dir| dir.size)
         .filter(|&size| unused_space + size >= required_space)
         .collect();
     Some(*candidates.iter().min()?)
 }
-

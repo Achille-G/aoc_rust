@@ -57,8 +57,7 @@ fn concatenate_top_crates(stacks: &Vec<Vec<char>>) -> String {
 }
 
 fn apply_moves_part2(stacks: &mut Vec<Vec<char>>, moves: &Vec<(usize, usize, usize)>) {
-    for (count,from,to) in moves {
-
+    for (count, from, to) in moves {
         let from_stack = &mut stacks[*from - 1];
         // println!("Before move: from_stack: {:?}", from_stack);
         let moved_crates: Vec<char> = from_stack.drain((from_stack.len() - *count)..).collect();
@@ -85,4 +84,3 @@ fn part2(_input: &str) -> Option<String> {
     // println!("Stacks after moves: {:?}", stacks);
     Some(concatenate_top_crates(&stacks))
 }
-

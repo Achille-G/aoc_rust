@@ -129,10 +129,20 @@ pub struct Grid<T> {
 impl Grid<u8> {
     /// Parse un input en grille de caractères (octets).
     pub fn parse(input: &str) -> Self {
-        let lines: Vec<&[u8]> = input.lines().map(|l| l.trim_end_matches('\r').as_bytes()).collect();
+        let lines: Vec<&[u8]> = input
+            .lines()
+            .map(|l| l.trim_end_matches('\r').as_bytes())
+            .collect();
         let width = lines.first().map_or(0, |l| l.len());
-        assert!(lines.iter().all(|l| l.len() == width), "toutes les lignes doivent avoir la même largeur");
-        Grid { width: width as i64, height: lines.len() as i64, cells: lines.concat() }
+        assert!(
+            lines.iter().all(|l| l.len() == width),
+            "toutes les lignes doivent avoir la même largeur"
+        );
+        Grid {
+            width: width as i64,
+            height: lines.len() as i64,
+            cells: lines.concat(),
+        }
     }
 }
 
@@ -141,7 +151,11 @@ impl<T> Grid<T> {
     where
         T: Clone,
     {
-        Grid { width, height, cells: vec![fill; (width * height) as usize] }
+        Grid {
+            width,
+            height,
+            cells: vec![fill; (width * height) as usize],
+        }
     }
 
     pub fn contains(&self, p: Pos) -> bool {
@@ -190,7 +204,9 @@ impl<T> Grid<T> {
     where
         T: PartialEq,
     {
-        self.iter().filter(move |(_, v)| *v == value).map(|(p, _)| p)
+        self.iter()
+            .filter(move |(_, v)| *v == value)
+            .map(|(p, _)| p)
     }
 
     /// Voisins orthogonaux qui sont dans la grille.
@@ -208,7 +224,11 @@ impl<T> Grid<T> {
     }
 
     pub fn map<U>(&self, f: impl FnMut(&T) -> U) -> Grid<U> {
-        Grid { width: self.width, height: self.height, cells: self.cells.iter().map(f).collect() }
+        Grid {
+            width: self.width,
+            height: self.height,
+            cells: self.cells.iter().map(f).collect(),
+        }
     }
 
     /// Échange lignes et colonnes.
@@ -222,7 +242,11 @@ impl<T> Grid<T> {
                 cells.push(self[Pos::new(x, y)].clone());
             }
         }
-        Grid { width: self.height, height: self.width, cells }
+        Grid {
+            width: self.height,
+            height: self.width,
+            cells,
+        }
     }
 
     /// Rotation de 90° dans le sens horaire.
@@ -236,21 +260,35 @@ impl<T> Grid<T> {
                 cells.push(self[Pos::new(x, y)].clone());
             }
         }
-        Grid { width: self.height, height: self.width, cells }
+        Grid {
+            width: self.height,
+            height: self.width,
+            cells,
+        }
     }
 }
 
 impl<T> Index<Pos> for Grid<T> {
     type Output = T;
     fn index(&self, p: Pos) -> &T {
-        assert!(self.contains(p), "{p} hors de la grille {}x{}", self.width, self.height);
+        assert!(
+            self.contains(p),
+            "{p} hors de la grille {}x{}",
+            self.width,
+            self.height
+        );
         &self.cells[self.idx(p)]
     }
 }
 
 impl<T> IndexMut<Pos> for Grid<T> {
     fn index_mut(&mut self, p: Pos) -> &mut T {
-        assert!(self.contains(p), "{p} hors de la grille {}x{}", self.width, self.height);
+        assert!(
+            self.contains(p),
+            "{p} hors de la grille {}x{}",
+            self.width,
+            self.height
+        );
         let i = self.idx(p);
         &mut self.cells[i]
     }

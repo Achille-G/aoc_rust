@@ -19,7 +19,11 @@ pub fn ints<T: FromStr>(s: &str) -> Vec<T> {
             }
             let tok = &s[start..i];
             // Pour un type non signé, "-5" est lu comme 5.
-            if let Some(v) = tok.parse().ok().or_else(|| tok.trim_start_matches('-').parse().ok()) {
+            if let Some(v) = tok
+                .parse()
+                .ok()
+                .or_else(|| tok.trim_start_matches('-').parse().ok())
+            {
                 out.push(v);
             }
         } else {

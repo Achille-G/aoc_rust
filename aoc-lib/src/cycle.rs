@@ -50,6 +50,9 @@ mod tests {
         assert_eq!(find_cycle(0, step), (2, 3));
         let naive = (0..1000).fold(0, |s, _| step(&s));
         assert_eq!(nth_state(0, 1000, step), naive);
-        assert_eq!(nth_state(0, 1_000_000_000, step), 2 + (1_000_000_000 - 2) % 3);
+        assert_eq!(
+            nth_state(0, 1_000_000_000, step),
+            2 + (1_000_000_000 - 2) % 3
+        );
     }
 }

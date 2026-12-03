@@ -185,7 +185,11 @@ mod tests {
     fn bfs_maze() {
         let g = Grid::parse(MAZE);
         let (s, e) = (g.find(&b'S').unwrap(), g.find(&b'E').unwrap());
-        let open = |p: &Pos| g.neighbors4(*p).filter(|&q| g[q] != b'#').collect::<Vec<_>>();
+        let open = |p: &Pos| {
+            g.neighbors4(*p)
+                .filter(|&q| g[q] != b'#')
+                .collect::<Vec<_>>()
+        };
         assert_eq!(bfs(s, open, |&p| p == e), Some((e, 4)));
         assert_eq!(bfs_all(s, open)[&e], 4);
     }
@@ -206,7 +210,9 @@ mod tests {
     fn regions() {
         let g = Grid::parse("aab\nbbb");
         let comps = components(g.positions(), |&p| {
-            g.neighbors4(p).filter(|&q| g[q] == g[p]).collect::<Vec<_>>()
+            g.neighbors4(p)
+                .filter(|&q| g[q] == g[p])
+                .collect::<Vec<_>>()
         });
         assert_eq!(comps.len(), 2);
     }

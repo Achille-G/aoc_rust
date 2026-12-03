@@ -28,4 +28,3 @@ fn part2(_input: &str) -> Option<u64> {
     top_3.sort_unstable_by(|a, b| b.cmp(a));
     Some(top_3.iter().take(3).sum())
 }
-

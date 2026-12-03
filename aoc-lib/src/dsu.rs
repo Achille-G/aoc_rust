@@ -11,7 +11,11 @@ pub struct Dsu {
 
 impl Dsu {
     pub fn new(n: usize) -> Self {
-        Dsu { parent: (0..n).collect(), size: vec![1; n], groups: n }
+        Dsu {
+            parent: (0..n).collect(),
+            size: vec![1; n],
+            groups: n,
+        }
     }
 
     /// Représentant du groupe de `x`.
@@ -61,7 +65,9 @@ impl Dsu {
 
     /// Tailles de tous les groupes.
     pub fn group_sizes(&mut self) -> Vec<usize> {
-        let roots: Vec<usize> = (0..self.parent.len()).filter(|&i| self.find(i) == i).collect();
+        let roots: Vec<usize> = (0..self.parent.len())
+            .filter(|&i| self.find(i) == i)
+            .collect();
         roots.into_iter().map(|i| self.size[i]).collect()
     }
 }

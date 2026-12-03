@@ -40,8 +40,10 @@ fn part2(_input: &str) -> Option<u64> {
             // horizontal ou vertical (carré non tourné).
             if top_right != top_left {
                 let movment_vector_tl_tr = top_right - top_left;
-                let movment_vector_tr_br: Pos = Pos::new(-movment_vector_tl_tr.y, movment_vector_tl_tr.x);
-                let movment_vector_br_bl: Pos = Pos::new(-movment_vector_tl_tr.x, -movment_vector_tl_tr.y);
+                let movment_vector_tr_br: Pos =
+                    Pos::new(-movment_vector_tl_tr.y, movment_vector_tl_tr.x);
+                let movment_vector_br_bl: Pos =
+                    Pos::new(-movment_vector_tl_tr.x, -movment_vector_tl_tr.y);
 
                 debug!("movment_vector_tl_tr: {} ", movment_vector_tl_tr);
                 debug!("movment_vector_tr_br: {} ", movment_vector_tr_br);
@@ -60,7 +62,6 @@ fn part2(_input: &str) -> Option<u64> {
                     // result_grid[bottom_left] = b'#';
                     // result_grid[bottom_right] = b'#';
                     // debug!("Found square: \n{}", result_grid);
-                    
                 }
             }
             debug!("------------------");
