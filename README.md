@@ -68,7 +68,7 @@ fn part2(_input: &str) -> Option<u64> {
 | Besoin | Outil |
 |---|---|
 | Extraire les nombres d'un texte | `ints::<i64>(s)` |
-| Grille de caractères | `Grid::parse(input)`, `g[pos]`, `g.get(pos)` (None hors bords), `g.find(&b'S')`, `g.neighbors4(p)`, `g.positions()`, `rotate_right`, `transpose`, `println!("{g}")` |
+| Grille de caractères | `Grid::parse(input)`, `g[pos]`, `g.get(pos)` (None hors bords), `g.find(&b'S')`, `g.neighbors4(p)`, `g.positions()`, `rotate_right`, `flip`, `transpose`, `println!("{g}")` |
 | Positions / directions | `Pos::new(x, y)`, `Pos::UP`, `DIRS4`, `DIRS8`, `turn_left/right`, `manhattan`, `Pos::from_dir_char(b'^')`, `+ - * k` |
 | Plus court chemin sans poids | `bfs(start, voisins, but)`, `bfs_all(start, voisins)` |
 | Plus court chemin pondéré | `dijkstra(départs, voisins_avec_coût, but)`, `dijkstra_all` |

@@ -267,6 +267,25 @@ impl<T> Grid<T> {
         }
     }
 
+    /// Miroir gauche-droite : la première colonne devient la dernière.
+    /// Avec `rotate_right`, donne les 8 orientations possibles d'une grille.
+    pub fn flip(&self) -> Grid<T>
+    where
+        T: Clone,
+    {
+        let mut cells = Vec::with_capacity(self.cells.len());
+        for y in 0..self.height {
+            for x in (0..self.width).rev() {
+                cells.push(self[Pos::new(x, y)].clone());
+            }
+        }
+        Grid {
+            width: self.width,
+            height: self.height,
+            cells,
+        }
+    }
+
     /// Texte de la grille, une ligne par rangée, chaque case transformée par `f`.
     /// Si une case fait plus d'un caractère (des nombres par exemple), les colonnes
     /// sont alignées et séparées par un espace.
@@ -340,5 +359,6 @@ mod tests {
         assert_eq!(g.neighbors4(Pos::ORIGIN).count(), 2);
         assert_eq!(g.rotate_right().to_string(), "eca\nfdb\n");
         assert_eq!(g.transpose().to_string(), "ace\nbdf\n");
+        assert_eq!(g.flip().to_string(), "ba\ndc\nfe\n");
     }
 }
