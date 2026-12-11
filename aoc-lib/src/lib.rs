@@ -20,6 +20,7 @@ pub mod dsu;
 pub mod grid;
 pub mod hash;
 pub mod helpers;
+pub mod linalg;
 pub mod math;
 pub mod search;
 
@@ -31,6 +32,7 @@ pub mod prelude {
     pub use crate::grid::{Grid, Pos};
     pub use crate::hash::{FxHashMap, FxHashSet};
     pub use crate::helpers::{grid, ints, show, show_with};
+    pub use crate::linalg::{gauss_jordan, solve_linear};
     pub use crate::math::*;
     pub use crate::search::{bfs, bfs_all, components, dijkstra, dijkstra_all};
     pub use std::cmp::{Ordering, Reverse};

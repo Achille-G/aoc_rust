@@ -77,6 +77,7 @@ fn part2(_input: &str) -> Option<u64> {
 | « Après 1 milliard d'itérations » | `nth_state(état, n, step)`, `find_cycle` |
 | Cycles qui se synchronisent | `gcd`, `lcm`, `lcm_all` |
 | Congruences | `crt(&[(reste, module)])`, `mod_inv`, `mod_pow`, `ext_gcd` |
+| Système d'équations linéaires | `solve_linear(&a, &b)` (Some(v) par inconnue fixée, None si libre), `gauss_jordan` |
 | Aire d'une boucle tracée | `polygon_area`, `polygon_perimeter`, `pick_interior` |
 | HashMap rapide | `FxHashMap::default()`, `FxHashSet::default()` |
 
