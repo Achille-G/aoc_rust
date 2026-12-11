@@ -60,21 +60,43 @@ fn part2(_input: &str) -> Option<u64> {
 ```
 
 - Le type de retour est libre tant qu'il implémente `Display` (`Option<i64>`, `Option<String>`, ...).
+  Pour une réponse comme `12,22`, renvoie `Some(format!("{},{}", p.x, p.y))` dans un `Option<String>`.
 - L'input est lu sans les retours à la ligne finaux.
 - Pour une crate externe (itertools, regex, ...), ajoute-la dans le `Cargo.toml` du jour.
+- Pour afficher un état intermédiaire, utilise `debug!(...)` (même syntaxe que `println!`) :
+  il écrit sur stderr avec `cargo aoc run N -d` et disparaît complètement en release.
+
+### Une deuxième version dans le même jour
+
+Pour garder ta solution et une version plus rapide à côté, ajoute `src/bin/optimal.rs`
+(avec son propre `aoc::main!`) et indique le binaire principal dans le `Cargo.toml` du jour :
+
+```toml
+[package]
+name = "aoc2026_day10"
+default-run = "aoc2026_day10"   # `cargo aoc run 10` lance toujours main.rs
+```
+
+```sh
+cargo run --release -p aoc2026_day10 --bin optimal                 # sur input.txt
+cargo run --release -p aoc2026_day10 --bin optimal -- example.txt   # sur un autre fichier
+```
 
 ## Helpers (`use aoc::prelude::*;`, déjà dans le template)
 
 | Besoin | Outil |
 |---|---|
 | Extraire les nombres d'un texte | `ints::<i64>(s)` |
-| Grille de caractères | `Grid::parse(input)`, `g[pos]`, `g.get(pos)` (None hors bords), `g.find(&b'S')`, `g.neighbors4(p)`, `g.positions()`, `rotate_right`, `flip`, `transpose`, `println!("{g}")` |
+| Grille brute `Vec<Vec<u8>>` | `grid(input)` (`g[ligne][colonne]`) |
+| Grille de caractères | `Grid::parse(input)`, `g[pos]`, `g.get(pos)` (None hors bords), `g.find(&b'S')`, `g.find_all(&b'#')`, `g.neighbors4(p)`, `g.positions()`, `g.iter()` (position, valeur), `g.rows()`, `rotate_right`, `flip`, `transpose`, `println!("{g}")` |
+| Grille d'autre chose (nombres, booléens...) | `Grid::new(largeur, hauteur, valeur)`, `g.map(\|c\| ...)`, `g.contains(p)`, `g.get_mut(p)` |
+| Afficher une grille lisible | `g.render(\|v\| ...)` (colonnes alignées), `show(&lignes)`, `show_with(&lignes, \|v\| ...)`, à passer à `debug!` |
 | Positions / directions | `Pos::new(x, y)`, `Pos::UP`, `DIRS4`, `DIRS8`, `turn_left/right`, `manhattan`, `Pos::from_dir_char(b'^')`, `+ - * k` |
 | Plus court chemin sans poids | `bfs(start, voisins, but)`, `bfs_all(start, voisins)` |
 | Plus court chemin pondéré | `dijkstra(départs, voisins_avec_coût, but)`, `dijkstra_all` |
 | Plus court chemin guidé par une estimation | `astar(départs, voisins_avec_coût, estimation, but)` |
 | Zones / régions | `components(noeuds, voisins)` |
-| Regrouper au fil de l'eau | `Dsu::new(n)`, `union`, `find`, `groups`, `group_sizes` |
+| Regrouper au fil de l'eau | `Dsu::new(n)`, `union`, `find`, `same`, `size_of`, `groups`, `group_sizes` |
 | « Après 1 milliard d'itérations » | `nth_state(état, n, step)`, `find_cycle` |
 | Cycles qui se synchronisent | `gcd`, `lcm`, `lcm_all` |
 | Congruences | `crt(&[(reste, module)])`, `mod_inv`, `mod_pow`, `ext_gcd` |
