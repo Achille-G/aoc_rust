@@ -1,0 +1,9 @@
+[package]
+name = "aoc2026_day08"
+version = "0.1.0"
+edition.workspace = true
+default-run = "aoc2026_day08"
+
+[dependencies]
+aoc.workspace = true
+# Ajoute ici les crates utiles pour ce jour, ex. : itertools = "0.14"
