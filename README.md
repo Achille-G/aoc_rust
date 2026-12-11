@@ -72,6 +72,7 @@ fn part2(_input: &str) -> Option<u64> {
 | Positions / directions | `Pos::new(x, y)`, `Pos::UP`, `DIRS4`, `DIRS8`, `turn_left/right`, `manhattan`, `Pos::from_dir_char(b'^')`, `+ - * k` |
 | Plus court chemin sans poids | `bfs(start, voisins, but)`, `bfs_all(start, voisins)` |
 | Plus court chemin pondéré | `dijkstra(départs, voisins_avec_coût, but)`, `dijkstra_all` |
+| Plus court chemin guidé par une estimation | `astar(départs, voisins_avec_coût, estimation, but)` |
 | Zones / régions | `components(noeuds, voisins)` |
 | Regrouper au fil de l'eau | `Dsu::new(n)`, `union`, `find`, `groups`, `group_sizes` |
 | « Après 1 milliard d'itérations » | `nth_state(état, n, step)`, `find_cycle` |

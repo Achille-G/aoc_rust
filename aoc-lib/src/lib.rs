@@ -34,7 +34,7 @@ pub mod prelude {
     pub use crate::helpers::{grid, ints, show, show_with};
     pub use crate::linalg::{gauss_jordan, solve_linear};
     pub use crate::math::*;
-    pub use crate::search::{bfs, bfs_all, components, dijkstra, dijkstra_all};
+    pub use crate::search::{astar, bfs, bfs_all, components, dijkstra, dijkstra_all};
     pub use std::cmp::{Ordering, Reverse};
     pub use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDeque};
 }

@@ -1,4 +1,4 @@
-//! Parcours de graphes génériques : BFS, Dijkstra, composantes connexes.
+//! Parcours de graphes génériques : BFS, Dijkstra, A*, composantes connexes.
 //!
 //! Un « nœud » peut être n'importe quel type `Clone + Eq + Hash` : une `Pos`,
 //! un tuple `(Pos, Pos)` position + direction, un état complet...
@@ -144,6 +144,60 @@ where
     dist
 }
 
+/// A* : comme Dijkstra, mais guidé par `heuristic`, une estimation du coût restant
+/// jusqu'au but. Explore d'abord les nœuds où `coût déjà payé + estimation` est le plus petit.
+///
+/// L'estimation ne doit jamais dépasser le vrai coût restant (sinon le résultat peut
+/// ne pas être minimal). Avec une estimation toujours nulle, c'est exactement Dijkstra.
+///
+/// ```ignore
+/// // distance de Manhattan jusqu'à l'arrivée
+/// astar([start], |&p| grid.neighbors4(p).filter(|&q| grid[q] != b'#').map(|q| (q, 1)).collect::<Vec<_>>(),
+///     |&p| p.manhattan(end), |&p| p == end)
+/// ```
+pub fn astar<N, C, I>(
+    starts: impl IntoIterator<Item = N>,
+    mut neighbors: impl FnMut(&N) -> I,
+    mut heuristic: impl FnMut(&N) -> C,
+    mut goal: impl FnMut(&N) -> bool,
+) -> Option<(N, C)>
+where
+    N: Clone + Eq + Hash,
+    C: Copy + Ord + Default + Add<Output = C>,
+    I: IntoIterator<Item = (N, C)>,
+{
+    // Même principe que `dijkstra_impl` : le tas ne contient que des indices dans `nodes`.
+    // Il est trié par `coût + estimation`, puis par coût.
+    let mut cost: FxHashMap<N, C> = FxHashMap::default();
+    let mut nodes: Vec<N> = Vec::new();
+    let mut heap = BinaryHeap::new();
+    for s in starts {
+        let h = heuristic(&s);
+        cost.insert(s.clone(), C::default());
+        heap.push(Reverse((h, C::default(), nodes.len())));
+        nodes.push(s);
+    }
+    while let Some(Reverse((_, d, i))) = heap.pop() {
+        let node = nodes[i].clone();
+        if cost.get(&node).is_some_and(|&best| d > best) {
+            continue; // entrée périmée
+        }
+        if goal(&node) {
+            return Some((node, d));
+        }
+        for (next, step) in neighbors(&node) {
+            let nd = d + step;
+            if cost.get(&next).is_none_or(|&best| nd < best) {
+                let priority = nd + heuristic(&next);
+                cost.insert(next.clone(), nd);
+                heap.push(Reverse((priority, nd, nodes.len())));
+                nodes.push(next);
+            }
+        }
+    }
+    None
+}
+
 /// Découpe un ensemble de nœuds en composantes connexes (zones, régions...).
 pub fn components<N, I>(
     nodes: impl IntoIterator<Item = N>,
@@ -204,6 +258,24 @@ mod tests {
         };
         assert_eq!(dijkstra(['a'], edges, |&n| n == 'c'), Some(('c', 2)));
         assert_eq!(dijkstra_all(['a'], edges)[&'c'], 2);
+    }
+
+    #[test]
+    fn astar_maze() {
+        let g = Grid::parse(MAZE);
+        let (s, e) = (g.find(&b'S').unwrap(), g.find(&b'E').unwrap());
+        let open = |p: &Pos| {
+            g.neighbors4(*p)
+                .filter(|&q| g[q] != b'#')
+                .map(|q| (q, 1))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            astar([s], open, |&p| p.manhattan(e), |&p| p == e),
+            Some((e, 4))
+        );
+        // Estimation nulle : même résultat que Dijkstra.
+        assert_eq!(astar([s], open, |_| 0, |&p| p == e), Some((e, 4)));
     }
 
     #[test]
