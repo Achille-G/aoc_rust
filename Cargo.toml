@@ -16,6 +16,7 @@ members = [
     "aoc_2026/day03",
     "aoc_2022/day08",
     "aoc_2026/day04",
+    "aoc_2026/day05",
 ]
 default-members = ["aoc-cli"]
 
